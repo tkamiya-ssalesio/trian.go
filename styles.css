@@ -1282,3 +1282,9 @@ text.ex-neg { fill: var(--apple-red); }
   .sn-slide p, .sn-slide li, .sn-slide .sn-steps li { font-size: 13.5px; line-height: 1.5; }
   .sn-slide .highlight-box { font-size: 14px !important; padding: 10px 12px; }
 }
+
+/* --- 余弦定理の練習（cosrule.js） --- */
+/* ⑲ 鋭角・直角・鈍角：選択肢はスマホでも横に並べる */
+.ans-row.ans-row-choice { grid-template-columns: 1fr 22px; }  /* ラベルの列がない */
+.ans-row-choice .choice-picks { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.ans-row-choice .choice-picks .toggle-btn { font-size: 14px; padding: 8px 12px; }
