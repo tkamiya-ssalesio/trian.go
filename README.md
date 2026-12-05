@@ -45,17 +45,15 @@
    3辺から cos の値（「−」ボタン）と角を答えます．90° も出ます．180° − θ を答えたときは cos の符号を案内します．
 19. **🔺 ⑲ 鋭角・直角・鈍角の判定**
    3辺の長さ（√ を含むことも）から，鋭角三角形・直角三角形・鈍角三角形のどれかを選びます．3種類が同じ割合で出て，最大の辺はいつも c とは限りません．図は解説で出ます．
-20. **⭕ ⑳ 正弦定理**
-   2角と1辺から辺（与える角が向かいの角でないときは 180° からひいて出す），外接円の半径 R を求める／R から辺を求める，2辺と1つの角から角（答えが2つのこともあり「＋もう1つ」で答える．三角形にならない角を足すと案内）．角は有名角，答えは k√m．
-21. **🧩 ㉑ 三角形を解く（正弦・余弦ミックス）**
-   ⑳ の3種類と，余弦定理の ⑰（辺）・⑱（角）がまざって出ます．解説の最初の1行で，どちらの定理を使うか（向かい合う辺と角の組があるか）を示します．
-22. **📏 ㉒ 辺・外接円の半径を求める**（正弦定理）
+20. **📏 ⑳ 辺・外接円の半径を求める**（正弦定理）
    2つの角と1辺から辺（a = 10，A = 30°，B = 45° → b），先に残りの角を求めてから辺（ときどき外接円の半径 R も），a と A から R，R と A から a．答えは「分数」「√」ボタンで入力し，有理化してもしなくても正解（有理化をすすめる案内を出す）．
-23. **📐 ㉓ 角を求める**（正弦定理）
+21. **📐 ㉑ 角を求める**（正弦定理）
    2辺と1角（a = 2，b = 2√2，A = 30° → B = 45°，135°），辺と R（b = 2√3，R = 2 → B = 60°，120°，c = R → C）．角の欄は1つで，2つあると思ったら「＋もう1つ」．1つしか答えていないときは「ほかにもある」，三角形にならない角（A + B ≧ 180°）を入れたときはその理由を案内します．解説の図では三角形が2通りあることを並べて見せます．
-24. **⭕ ㉔ 正弦定理ミックス**
-   ㉒と㉓がランダムに出題されます．
-   ㉒〜㉔は，図を自分でかく練習のため最初は文章だけを出します．かけないときは「📐 図を見る（かけないとき）」で，与えられた辺と角を書き込んだ図を出せます（答えは書きません．角を求める問題で三角形が2通りあるときも，1つだけ出します）．解説では答えを書き込んだ図を出します．
+22. **⭕ ㉒ 正弦定理ミックス**
+   ⑳と㉑がランダムに出題されます．
+   ⑳〜㉒は，図を自分でかく練習のため最初は文章だけを出します．かけないときは「📐 図を見る（かけないとき）」で，与えられた辺と角を書き込んだ図を出せます（答えは書きません．角を求める問題で三角形が2通りあるときも，1つだけ出します）．解説では答えを書き込んだ図を出します．
+23. **🧩 ㉓ 三角形を解く（正弦・余弦ミックス）**
+   ⑳〜㉒ の正弦定理の問題と，余弦定理の ⑰（辺）・⑱（角）がまざって出ます．解説の最初の1行で，どちらの定理を使うか（向かい合う辺と角の組があるか）を示します．
 4. **📐 ④ 長さを求める（三角比の活用）**
    木の高さ（目の高さを足す）・影・見下ろした距離・坂・凧・はしご・エスカレーターなど．教科書の三角比の表を使って計算します．
 5. **🧭 ⑤ 角度を求める（三角比の活用）**
@@ -138,7 +136,7 @@ node tests/solve.test.js
 A gamified web training app for the introduction of trigonometric ratios (sine, cosine, tangent) in Japanese high school Math I. The name comes from how students read "triangle" in katakana.
 
 ## ✨ Features
-* **24 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ. Law of cosines: (17) find a side from two sides and the included angle, (18) find an angle from three sides, (19) acute, right or obtuse triangle; (20) law of sines, (21) solving triangles — choose the law of sines or cosines. Law of sines (drawing practice): (22) find a side or the circumradius R, (23) find an angle — one or two answers (the ambiguous case), (24) mixed. The figure is hidden at first so that students practice drawing it; a button shows it.
+* **23 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ. Law of cosines: (17) find a side from two sides and the included angle, (18) find an angle from three sides, (19) acute, right or obtuse triangle. Law of sines (drawing practice): (20) find a side or the circumradius R, (21) find an angle — one or two answers (the ambiguous case), (22) mixed; (23) solving triangles — choose the law of sines or cosines. The figure is hidden at first so that students practice drawing it; a button shows it.
 * Application answers computed with the 4-digit table are accepted within ±1 in the last digit.
 * The angle θ and the right-angle mark are always shown, and the triangle is rotated or reflected at random every time.
 * Answers must be in simplest form (reduced fractions, simplified radicals). **Rationalizing the denominator is optional** — both 2/√5 and 2√5/5 are accepted.

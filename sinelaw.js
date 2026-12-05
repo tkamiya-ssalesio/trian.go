@@ -234,12 +234,12 @@
     const wrong = set.filter(v => p.answers.indexOf(v) < 0);
     if (!wrong.length) {
       if (set.length === p.answers.length) return { status: 'correct', hint: '' };
-      return { status: 'form', hint: `ほかにも答えがあります．sin(180° − θ) = sin θ なので，${180 - set[0]}° も三角形の角になれるか確かめましょう（「＋もう1つ」で欄を増やせます）．` };
+      return { status: 'form', hint: 'ほかにも答えがあります．sin(180° − θ) = sin θ を使って，もう1つの角も三角形の角になれるか確かめましょう（「＋もう1つ」で欄を増やせます）．' };
     }
     // sin の値は合っているが，三角形の角になれない（鈍角を足して 180° 以上）
     const bad = wrong.find(v => v === 180 - Y0 || v === Y0);
     if (bad !== undefined && p.sub === 'ssa') {
-      return { status: 'wrong', hint: `${Y} = ${bad}° だと ${p.lx} + ${Y} = ${p.X + bad}° となり，三角形の角の和が 180° をこえます．` };
+      return { status: 'wrong', hint: `${Y} = ${bad}° だと ${[p.lx, Y].sort().join(' + ')} = ${p.X + bad}° となり，三角形の角の和が 180° をこえます．` };
     }
     return { status: 'wrong', hint: '' };
   }
@@ -281,10 +281,10 @@
       return L;
     }
     if (p.sub === 'fromR') {
-      const nx = lo(p.lx), rv = C.sqrtTex(p.r2);
-      L.push({ text: `正弦定理により，${tx(`\\frac{${nx}}{\\sin ${p.lx}} = 2R`)} であるから`, tex: `\\frac{${nx}}{\\sin ${deg(p.X)}} = 2 \\cdot ${rv}` });
+      const nx = lo(p.lx), rv = C.sqrtTex(p.r2), twoR = p.r2 === 1 ? '2' : '2 \\cdot ' + rv; // R = 1 なら「2 · 1」と書かない
+      L.push({ text: `正弦定理により，${tx(`\\frac{${nx}}{\\sin ${p.lx}} = 2R`)} であるから`, tex: `\\frac{${nx}}{\\sin ${deg(p.X)}} = ${twoR}` });
       L.push(...obtuseLines([p.X]));
-      L.push({ text: 'すなわち', tex: `${nx} = 2 \\cdot ${rv} \\cdot \\sin ${deg(p.X)} = 2 \\cdot ${rv} \\cdot ${sinTex(p.X)} = ${lenTex(p.rows[0].target)}` });
+      L.push({ text: 'よって', tex: `${nx} = ${twoR} \\cdot \\sin ${deg(p.X)} = ${twoR} \\cdot ${sinTex(p.X)} = ${lenTex(p.rows[0].target)}` });
       return L;
     }
     const Y = p.ly, ny = lo(Y), ansTex = p.answers.map(deg).join(',\\ ');
@@ -293,11 +293,12 @@
       L.push({ text: `正弦定理により，${tx(`\\frac{${ny}}{\\sin ${Y}} = \\frac{${nx}}{\\sin ${p.lx}}`)} であるから`, tex: `\\frac{${yv}}{\\sin ${Y}} = \\frac{${xv}}{\\sin ${deg(p.X)}}` });
       L.push(...obtuseLines([p.X]));
       L.push({ text: 'よって', tex: `\\sin ${Y} = \\frac{${cf(yv)}\\sin ${deg(p.X)}}{${xv}} = ${times(yv, sinTex(p.X))} \\div ${xv} = ${SIN_ANS[p.Y0]}` });
-      L.push({ text: `${tx(`${p.lx} = ${deg(p.X)}`)} より ${tx(`0^\\circ < ${Y} < ${deg(180 - p.X)}`)} であるから`, tex: `${Y} = ${ansTex}` });
+      const sum = [p.lx, Y].sort().join(' + ');
       if (p.answers.length === 1) {
-        L.push({ text: `${tx(`${Y} = ${deg(180 - p.Y0)}`)} だと ${tx(`${p.lx} + ${Y} = ${deg(p.X + 180 - p.Y0)}`)} となり，三角形ができない．`, tex: '' });
+        L.push({ text: `${tx(`${p.lx} = ${deg(p.X)}`)} より ${tx(`0^\\circ < ${Y} < ${deg(180 - p.X)}`)}．${tx(`${Y} = ${deg(180 - p.Y0)}`)} は ${tx(`${sum} = ${deg(p.X + 180 - p.Y0)}`)} となり，三角形の角の和が 180° をこえるので`, tex: `${Y} = ${ansTex}` });
       } else {
-        L.push({ text: '三角形は2通りある（図）．', tex: '' });
+        L.push({ text: `${tx(`${p.lx} = ${deg(p.X)}`)} より ${tx(`0^\\circ < ${Y} < ${deg(180 - p.X)}`)} であるから`, tex: `${Y} = ${ansTex}` });
+        L.push({ text: `どちらも ${tx(`${sum} < 180^\\circ`)} となるので，三角形は2通りある（図）．`, tex: '' });
       }
       return L;
     }
@@ -306,9 +307,9 @@
       L.push({ text: `正弦定理により，${tx(`\\frac{${ny}}{\\sin ${Y}} = 2R`)} であるから`, tex: `\\frac{R}{\\sin ${Y}} = 2R` });
       L.push({ text: 'よって', tex: `\\sin ${Y} = \\frac{R}{2R} = \\frac{1}{2}` });
     } else {
-      const yv = C.sqrtTex(p.y2), rv = C.sqrtTex(p.r2);
-      L.push({ text: `正弦定理により，${tx(`\\frac{${ny}}{\\sin ${Y}} = 2R`)} であるから`, tex: `\\frac{${yv}}{\\sin ${Y}} = 2 \\cdot ${rv}` });
-      L.push({ text: 'よって', tex: `\\sin ${Y} = \\frac{${yv}}{2 \\cdot ${rv}} = ${SIN_ANS[p.Y0]}` });
+      const yv = C.sqrtTex(p.y2), rv = C.sqrtTex(p.r2), twoR = p.r2 === 1 ? '2' : '2 \\cdot ' + rv;
+      L.push({ text: `正弦定理により，${tx(`\\frac{${ny}}{\\sin ${Y}} = 2R`)} であるから`, tex: `\\frac{${yv}}{\\sin ${Y}} = ${twoR}` });
+      L.push({ text: 'よって', tex: `\\sin ${Y} = ${[`\\frac{${yv}}{${twoR}}`, SIN_ANS[p.Y0]].filter((t, i, arr) => arr.indexOf(t) === i).join(' = ')}` }); // 同じ式を2回書かない
     }
     L.push({ text: `${tx(`0^\\circ < ${Y} < 180^\\circ`)} であるから`, tex: `${Y} = ${ansTex}` });
     L.push({ text: 'ほかの角がわからないので，どちらの三角形もありえる（図）．', tex: '' });
@@ -412,7 +413,10 @@
         angs[p.ly] = reveal ? angTex(Yv) : '?';
         return { ang, sides, angs, circle: p.sub === 'angleR', showR: p.sub === 'angleR' };
       });
-      return triScene(tris);
+      const sc = triScene(tris);
+      // 解く前の図は1つの例．答えが鋭角だけと思いこまないように添える
+      if (!reveal) sc.labels.push({ p: [SW - 52, SH - 12], tex: '\\text{（図は一例）}', cls: 'uc-lbl' });
+      return sc;
     }
     const t = { ang: p.angles, sides: {}, angs: {} };
     if (p.sub === 'fromR') {
