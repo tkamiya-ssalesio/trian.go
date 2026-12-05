@@ -1282,3 +1282,7 @@ text.ex-neg { fill: var(--apple-red); }
   .sn-slide p, .sn-slide li, .sn-slide .sn-steps li { font-size: 13.5px; line-height: 1.5; }
   .sn-slide .highlight-box { font-size: 14px !important; padding: 10px 12px; }
 }
+
+/* --- 正弦定理の練習（sinelaw.js）の図 --- */
+.sl-dot { fill: #64748b; }
+.lbl.uc-val.sl-unknown { color: var(--theme-accent); }

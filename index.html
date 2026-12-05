@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- canvas-confetti for effects -->
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=27">
+  <link rel="stylesheet" href="styles.css?v=28">
 </head>
 <body>
 
@@ -48,7 +48,7 @@
             </div>
           </button>
         </div>
-        <div class="app-footer">v1.5.0 | Produced by T.Kamiya</div>
+        <div class="app-footer">v1.6.0 | Produced by T.Kamiya</div>
       </div>
 
       <!-- 2. Tutorial Select Screen -->
@@ -311,6 +311,36 @@
 
         <section class="cat-section">
           <div class="cat-head">
+            <h3>正弦定理</h3>
+            <p class="cat-note">図は自分でかいてみよう（かけないときは「図を見る」）．角の答えが2つあると思ったら「＋もう1つ」</p>
+          </div>
+          <div class="menu-buttons">
+            <button class="menu-btn category-btn" data-category="sideL">
+              <span class="icon">📏</span>
+              <div class="btn-text">
+                <h3>⑰ 辺・外接円の半径を求める</h3>
+                <p>2つの角と1辺から辺，外接円の半径 R，R から辺</p>
+              </div>
+            </button>
+            <button class="menu-btn category-btn" data-category="angleL">
+              <span class="icon">📐</span>
+              <div class="btn-text">
+                <h3>⑱ 角を求める</h3>
+                <p>2辺と1角，辺と R から角（三角形が2通りのことも）</p>
+              </div>
+            </button>
+            <button class="menu-btn category-btn" data-category="sineMix">
+              <span class="icon">⭕</span>
+              <div class="btn-text">
+                <h3>⑲ 正弦定理ミックス</h3>
+                <p>⑰と⑱がランダムに出題される</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="cat-section">
+          <div class="cat-head">
             <h3>三角比の活用</h3>
             <p class="cat-note">教科書の三角比の表を使って計算します</p>
           </div>
@@ -372,13 +402,14 @@
 
   <div class="feedback" id="feedback-toast"></div>
 
-  <script defer src="core.js?v=27"></script>
-  <script defer src="relation.js?v=27"></script>
-  <script defer src="famous.js?v=27"></script>
-  <script defer src="wide.js?v=27"></script>
-  <script defer src="apply.js?v=27"></script>
-  <script defer src="extend.js?v=27"></script>
-  <script defer src="sine.js?v=27"></script>
-  <script defer src="script.js?v=27"></script>
+  <script defer src="core.js?v=28"></script>
+  <script defer src="relation.js?v=28"></script>
+  <script defer src="famous.js?v=28"></script>
+  <script defer src="wide.js?v=28"></script>
+  <script defer src="apply.js?v=28"></script>
+  <script defer src="extend.js?v=28"></script>
+  <script defer src="sine.js?v=28"></script>
+  <script defer src="sinelaw.js?v=28"></script>
+  <script defer src="script.js?v=28"></script>
 </body>
 </html>

@@ -6,6 +6,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const WD = window.TrianWide;
   // 0° ≦ θ ≦ 180° の問題（wide.js）
   const WIDE_KINDS = ['wideVal', 'wideComp', 'eq', 'slope', 'rel2', 'expr2'];
+  // 正弦定理の問題（sinelaw.js）
+  const SL = window.TrianSineLaw;
+  const SINE_CATS = ['sideL', 'angleL', 'sineMix'];
   const isApply = cat => cat.indexOf('apply') === 0;
 
   // --- State ---
@@ -221,11 +224,11 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 三角方程式：角度の欄．答えが2つあると思ったら「＋もう1つ」で欄を増やす
-  function eqRowHTML() {
+  function eqRowHTML(labelTex) {
     const box = '<input type="text" inputmode="numeric" autocomplete="off" maxlength="3" class="val-input val-deg" data-role="deg">';
     return `
       <div class="ans-row ans-row-num ans-row-eq" data-kind="eq">
-        <div class="ans-label">${T('\\theta =')}</div>
+        <div class="ans-label">${T((labelTex || '\\theta') + ' =')}</div>
         <div class="ans-body">
           <div class="ans-value num-value">
             ${box}<span class="num-affix">°</span>
@@ -842,6 +845,9 @@ document.addEventListener('DOMContentLoaded', () => {
     slope: { name: '⑭ 直線の傾き', label: '📈 直線の傾き' },
     rel2: { name: '⑮ 相互関係（0°〜180°）', label: '🔗 相互関係#02' },
     expr2: { name: '⑯ 式の値（180° − θ）', label: '🧮 式の値#02' },
+    sideL: { name: '⑰ 辺・外接円の半径', label: '⭕ 正弦定理：辺' },
+    angleL: { name: '⑱ 角を求める', label: '⭕ 正弦定理：角' },
+    sineMix: { name: '⑲ 正弦定理ミックス', label: '⭕ 正弦定理' },
     applyLen: { name: '④ 長さを求める', label: '📐 活用：長さ' },
     applyAng: { name: '⑤ 角度を求める', label: '🧭 活用：角度' },
     applyMix: { name: '⑥ 活用ミックス', label: '🎯 活用ミックス' }
@@ -961,6 +967,20 @@ document.addEventListener('DOMContentLoaded', () => {
       showFigureBtn.textContent = '📐 図を見る';
       showFigureBtn.classList.remove('hidden');
       answerList.innerHTML = numRowHTML(prob.answer);
+    } else if (SINE_CATS.indexOf(currentCategory) >= 0) {
+      // 正弦定理：辺・外接円の半径・角．図は自分でかく練習のため，ボタンで出す
+      do { prob = SL.generate(currentCategory); }
+      while (currentProblem && currentProblem.text === prob.text);
+      currentProblem = prob;
+      problemPrompt.innerHTML = richText(prob.text);
+      problemPrompt.classList.remove('prompt-long');
+      figure.innerHTML = unitFigureHTML(SL.sceneFor(prob, false));
+      figure.classList.add('uc-figure', 'hidden');
+      showFigureBtn.textContent = '📐 図を見る（かけないとき）';
+      showFigureBtn.classList.remove('hidden');
+      answerList.innerHTML = prob.rows.map(r => r.type === 'angle'
+        ? eqRowHTML(r.tex)
+        : ratioRowHTML({ key: r.key, tex: r.tex + ' =' })).join('');
     } else if (currentCategory === 'relation') {
       // 三角比の相互関係：1つの値から残りの2つ．直角三角形はヒントとしてボタンで出す
       do { prob = RL.generateRelation(); }
@@ -1089,8 +1109,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = Array.from(answerList.querySelectorAll('.ans-row'));
     const kind = currentProblem.kind;
     const wide = WIDE_KINDS.indexOf(kind) >= 0;
-    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || wide ? null : C.targets(currentProblem);
-    const results = rows.map(row => {
+    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || kind === 'sineLaw' || wide ? null : C.targets(currentProblem);
+    const results = rows.map((row, i) => {
+      if (kind === 'sineLaw') {
+        if (row.dataset.kind === 'eq') return SL.judgeAngle(currentProblem, Array.from(row.querySelectorAll('.val-deg')).filter(x => x.offsetParent !== null).map(x => x.value));
+        return SL.judgeLen({
+          a: readInt(row, 'a'), b: readInt(row, 'b'), c: readInt(row, 'c'), d: readInt(row, 'd'),
+          numRoot: row.dataset.numRoot === '1', frac: row.dataset.frac === '1', denRoot: row.dataset.denRoot === '1'
+        }, currentProblem.rows[i].target);
+      }
       if (row.dataset.kind === 'num') {
         const v = row.querySelector('.val-input').value;
         if (kind === 'slope') return WD.judgeSlopeAngle(currentProblem, v);
@@ -1212,6 +1239,22 @@ document.addEventListener('DOMContentLoaded', () => {
       html += `<p class="note"><b>別解</b>　${richText(tl.intro)}三平方の定理から</p><div class="math-line">${D(tl.py)}</div>`;
       html += '<p class="note">この三角形で，定義から残りの2つを求めることもできます．有理化してもしなくても正解です．</p>';
       figure.innerHTML = figureHTML(prob, { sideTex: { hyp: C.sqrtTex(prob.hyp2), opp: C.sqrtTex(prob.opp2), adj: C.sqrtTex(prob.adj2) } });
+      figure.classList.remove('hidden');
+      showFigureBtn.classList.add('hidden');
+      explainBox.innerHTML = html;
+      explainBox.classList.remove('hidden');
+      showExplainBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
+      return;
+    }
+    if (prob.kind === 'sineLaw') {
+      SL.lines(prob).forEach(l => {
+        if (l.text) html += `<p class="note">${richText(l.text)}</p>`;
+        if (l.tex) html += `<div class="math-line">${D(l.tex)}</div>`;
+      });
+      if (prob.rows.some(r => r.type === 'len')) html += '<p class="note">長さは有理化して答えるのがふつうです（有理化しなくても正解にします）．</p>';
+      figure.innerHTML = unitFigureHTML(SL.sceneFor(prob, true));
+      figure.classList.add('uc-figure');
       figure.classList.remove('hidden');
       showFigureBtn.classList.add('hidden');
       explainBox.innerHTML = html;

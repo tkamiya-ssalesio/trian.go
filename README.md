@@ -39,6 +39,13 @@
    sin を与えるときは問題文で鋭角か鈍角かを指定し，cos・tan を与えるときは符号から判断させます．解説はプリントの流れ（cos θ < 0 であるから，など）です．
 16. **🧮 ⑯ 式の値（180° − θ）**
    sin 80° cos 170° − cos 80° sin 170°，sin 20° + sin 70° + cos 110° + cos 160°，1/tan²50° − 1/cos²40° などの型で，角度を変えて出します．
+17. **📏 ⑰ 辺・外接円の半径を求める**（正弦定理）
+   2つの角と1辺から辺（a = 10，A = 30°，B = 45° → b），先に残りの角を求めてから辺（ときどき外接円の半径 R も），a と A から R，R と A から a．答えは「分数」「√」ボタンで入力し，有理化してもしなくても正解（有理化をすすめる案内を出す）．
+18. **📐 ⑱ 角を求める**（正弦定理）
+   2辺と1角（a = 2，b = 2√2，A = 30° → B = 45°，135°），辺と R（b = 2√3，R = 2 → B = 60°，120°，c = R → C）．角の欄は1つで，2つあると思ったら「＋もう1つ」．1つしか答えていないときは「ほかにもある」，三角形にならない角（A + B ≧ 180°）を入れたときはその理由を案内します．解説の図では三角形が2通りあることを並べて見せます．
+19. **⭕ ⑲ 正弦定理ミックス**
+   ⑰と⑱がランダムに出題されます．
+   ⑰〜⑲は，図を自分でかく練習のため最初は文章だけを出します．かけないときは「📐 図を見る（かけないとき）」で，与えられた辺と角を書き込んだ図を出せます（答えは書きません．角を求める問題で三角形が2通りあるときも，1つだけ出します）．解説では答えを書き込んだ図を出します．
 4. **📐 ④ 長さを求める（三角比の活用）**
    木の高さ（目の高さを足す）・影・見下ろした距離・坂・凧・はしご・エスカレーターなど．教科書の三角比の表を使って計算します．
 5. **🧭 ⑤ 角度を求める（三角比の活用）**
@@ -95,6 +102,7 @@ node tests/famous.test.js
 node tests/extend.test.js
 node tests/wide.test.js
 node tests/sine.test.js
+node tests/sinelaw.test.js
 ```
 プリントの解答例（三角比・三角比の活用），書き方のルール，約3億通りの入力パターンの総当たり（正解になるのは値が等しく最も簡単な形だけか），三角形とラベルの配置を検査します．
 
@@ -105,7 +113,7 @@ node tests/sine.test.js
 A gamified web training app for the introduction of trigonometric ratios (sine, cosine, tangent) in Japanese high school Math I. The name comes from how students read "triangle" in katakana.
 
 ## ✨ Features
-* **16 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ.
+* **19 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ. Law of sines: (17) find a side or the circumradius R, (18) find an angle — one or two answers (the ambiguous case), (19) mixed. The figure is hidden at first so that students practice drawing it; a button shows it.
 * Application answers computed with the 4-digit table are accepted within ±1 in the last digit.
 * The angle θ and the right-angle mark are always shown, and the triangle is rotated or reflected at random every time.
 * Answers must be in simplest form (reduced fractions, simplified radicals). **Rationalizing the denominator is optional** — both 2/√5 and 2√5/5 are accepted.

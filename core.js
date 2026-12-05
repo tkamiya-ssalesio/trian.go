@@ -377,7 +377,7 @@
   const api = {
     gcd, isSquarefree, simplifySqrt, sqrtTex, sqrtPlain, makeRng,
     generateProblem, genIntegerTriangle, genRadicalTriangle, randomOrientation,
-    targets, judgeRatio, judgeSide, rationalizedTex, naturalTex, ratioLines, pythagorasTex,
+    targets, judgeRatio, judgeSide, rationalizedTex, rationalizedPlain, naturalTex, ratioLines, pythagorasTex,
     layoutTriangle, SIDE_NAME, VIEW_W, VIEW_H
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
