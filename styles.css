@@ -1288,3 +1288,9 @@ text.ex-neg { fill: var(--apple-red); }
 .ans-row.ans-row-choice { grid-template-columns: 1fr 22px; }  /* ラベルの列がない */
 .ans-row-choice .choice-picks { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .ans-row-choice .choice-picks .toggle-btn { font-size: 14px; padding: 8px 12px; }
+
+/* --- いろいろな証明（proofs.js） --- */
+.pf-section { margin-top: 18px; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.pf-tag { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: rgba(var(--theme-primary-rgb), 0.10); color: var(--theme-primary); }
+.pf-table td, .pf-table th { font-size: 12.5px; padding: 3px 4px; line-height: 1.35; }

@@ -211,9 +211,16 @@
     const cosB = (a * a + c * c - b * b) / (2 * a * c), sinB = Math.sqrt(Math.max(0, 1 - cosB * cosB));
     let P = { B: [0, 0], C: [a, 0], A: [c * cosB, c * sinB] };
     const xs = [P.A[0], P.B[0], P.C[0]], ys = [P.A[1], P.B[1], P.C[1]];
-    const minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), maxY = Math.max.apply(null, ys);
-    const k = Math.min((FW - 100) / (maxX - minX), (FH - 70) / maxY);
-    const ox = (FW - k * (maxX - minX)) / 2 - k * minX, oy = (FH + k * maxY) / 2; // 上下も中央に
+    // 外接円をかくときは，円も枠に入るようにする（外接円の中心は BC の垂直二等分線 x = a/2 の上）
+    let circ = null;
+    if (show && show.circle) {
+      const cx = a / 2, cy = (P.A[0] * P.A[0] + P.A[1] * P.A[1] - a * P.A[0]) / (2 * P.A[1]);
+      circ = [cx, cy, Math.hypot(cx, cy)];
+      xs.push(cx - circ[2], cx + circ[2]); ys.push(cy - circ[2], cy + circ[2]);
+    }
+    const minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    const k = Math.min((FW - (circ ? 60 : 100)) / (maxX - minX), (FH - (circ ? 56 : 70)) / (maxY - minY)); // 外接円のときも頂点の名前が枠に入るように
+    const ox = (FW - k * (maxX - minX)) / 2 - k * minX, oy = (FH + k * (maxY - minY)) / 2 + k * minY; // 上下も中央に
     const to = q => [ox + k * q[0], oy - k * q[1]];
     P = { A: to(P.A), B: to(P.B), C: to(P.C) };
     const G = [(P.A[0] + P.B[0] + P.C[0]) / 3, (P.A[1] + P.B[1] + P.C[1]) / 3];
@@ -234,14 +241,28 @@
       const u = unit([M[0] - G[0], M[1] - G[1]]);
       labels.push({ p: [M[0] + 20 * u[0], M[1] + 20 * u[1]], tex: t, cls: 'uc-lbl uc-val' });
     });
-    if (show.angle) {
-      const V = show.angle.X, [Q, R] = { A: ['B', 'C'], B: ['C', 'A'], C: ['A', 'B'] }[V];
+    // 角の印．show.angles（いくつでも）か show.angle（1つ）
+    (show.angles || (show.angle ? [show.angle] : [])).forEach(an => {
+      const V = an.X, [Q, R] = { A: ['B', 'C'], B: ['C', 'A'], C: ['A', 'B'] }[V];
       const u1 = unit([P[Q][0] - P[V][0], P[Q][1] - P[V][1]]), u2 = unit([P[R][0] - P[V][0], P[R][1] - P[V][1]]);
       const rr = 20, s = [P[V][0] + rr * u1[0], P[V][1] + rr * u1[1]], e = [P[V][0] + rr * u2[0], P[V][1] + rr * u2[1]];
       const cross = u1[0] * u2[1] - u1[1] * u2[0];
       svg += `<path d="M ${f(s[0])} ${f(s[1])} A ${rr} ${rr} 0 0 ${cross > 0 ? 1 : 0} ${f(e[0])} ${f(e[1])}" class="uc-arc"/>`;
       const bis = unit([u1[0] + u2[0], u1[1] + u2[1]]);
-      labels.push({ p: [P[V][0] + 40 * bis[0], P[V][1] + 40 * bis[1]], tex: show.angle.tex, cls: 'uc-lbl uc-ang' });
+      labels.push({ p: [P[V][0] + 40 * bis[0], P[V][1] + 40 * bis[1]], tex: an.tex, cls: 'uc-lbl uc-ang' });
+    });
+    // 外接円（show.circle に半径の文字）
+    if (circ) {
+      const O = to([circ[0], circ[1]]), r = k * circ[2];
+      svg = `<circle cx="${f(O[0])}" cy="${f(O[1])}" r="${f(r)}" fill="none" stroke="#0369a1" stroke-width="1.6" stroke-dasharray="6 5"/>` + svg;
+      // 半径は，3つの頂点からいちばん離れた向き（となり合う頂点の間で最も大きい弧の真ん中）に1本
+      const ang = [P.A, P.B, P.C].map(q => Math.atan2(q[1] - O[1], q[0] - O[0])).sort((u, v) => u - v);
+      let best = 0, dir = 0;
+      ang.forEach((t, i) => { const nx = i === 2 ? ang[0] + 2 * Math.PI : ang[i + 1]; if (nx - t > best) { best = nx - t; dir = (t + nx) / 2; } });
+      const E = [O[0] + r * Math.cos(dir), O[1] + r * Math.sin(dir)];
+      svg += `<line x1="${f(O[0])}" y1="${f(O[1])}" x2="${f(E[0])}" y2="${f(E[1])}" stroke="#0369a1" stroke-width="1.6"/><circle cx="${f(O[0])}" cy="${f(O[1])}" r="3" fill="#0369a1"/>`;
+      labels.push({ p: [(O[0] + E[0]) / 2 + 12 * Math.sin(dir), (O[1] + E[1]) / 2 - 12 * Math.cos(dir)], tex: show.circle, cls: 'uc-lbl uc-val' });
+      labels.push({ p: [O[0] + 10, O[1] - 10], tex: '\\mathrm{O}', cls: 'uc-lbl' });
     }
     return { W: FW, H: FH, svg, labels };
   }
