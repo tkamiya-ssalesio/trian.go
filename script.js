@@ -9,6 +9,13 @@ document.addEventListener('DOMContentLoaded', () => {
   // 正弦定理の問題（sinelaw.js）
   const SL = window.TrianSineLaw;
   const SINE_CATS = ['sideL', 'angleL', 'sineMix'];
+  // 余弦定理（cosrule.js）
+  const CR = window.TrianCosRule;
+  const COS_KINDS = ['cosSide', 'cosAngle', 'cosKind'];
+  // 三角形を解く（solve.js）：正弦定理の問題と，正弦・余弦のミックス
+  const SV = window.TrianSolve;
+  const SOLVE_CATS = ['solveSine', 'solveMix'];
+  const SINE_KINDS = ['sineSide', 'sineR', 'sineAngle'];
   const isApply = cat => cat.indexOf('apply') === 0;
 
   // --- State ---
@@ -228,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const box = '<input type="text" inputmode="numeric" autocomplete="off" maxlength="3" class="val-input val-deg" data-role="deg">';
     return `
       <div class="ans-row ans-row-num ans-row-eq" data-kind="eq">
-        <div class="ans-label">${T((labelTex || '\\theta') + ' =')}</div>
+        <div class="ans-label">${T(labelTex || '\\theta =')}</div>
         <div class="ans-body">
           <div class="ans-value num-value">
             ${box}<span class="num-affix">°</span>
@@ -252,10 +259,10 @@ document.addEventListener('DOMContentLoaded', () => {
     return figureHTML(p, { sideTex: { hyp: C.sqrtTex(p.hyp2), opp: C.sqrtTex(p.opp2), adj: C.sqrtTex(p.adj2) }, thetaTex: p.deg + '^\\circ' });
   }
 
-  function sideRowHTML(sideKey) {
+  function sideRowHTML(sideKey, labelTex) {
     return `
       <div class="ans-row ans-row-side" data-kind="side" data-key="${sideKey}" data-root="0">
-        <div class="ans-label">${T('\\mathrm{' + C.SIDE_NAME[sideKey] + '} =')}</div>
+        <div class="ans-label">${T(labelTex || '\\mathrm{' + C.SIDE_NAME[sideKey] + '} =')}</div>
         <div class="ans-body">
           <div class="ans-value">
             <div class="ans-part ans-num">
@@ -266,6 +273,17 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="ans-toggles">
             <button type="button" class="toggle-btn" data-toggle="root">√</button>
           </div>
+        </div>
+        <div class="ans-mark"></div>
+      </div>`;
+  }
+
+  // 選択肢から1つ選ぶ欄（⑲ 鋭角・直角・鈍角）
+  function choiceRowHTML(list) {
+    return `
+      <div class="ans-row ans-row-choice" data-kind="choice" data-choice="">
+        <div class="ans-body">
+          <div class="ans-toggles choice-picks">${list.map(([k, label]) => `<button type="button" class="toggle-btn" data-choice="${k}">${label}</button>`).join('')}</div>
         </div>
         <div class="ans-mark"></div>
       </div>`;
@@ -325,6 +343,12 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.toggle('active', open);
       const box = more.querySelector('.val-deg');
       if (open) box.focus(); else box.value = '';
+      clearMark(row);
+      return;
+    }
+    if (btn.dataset.choice) {
+      row.dataset.choice = btn.dataset.choice;
+      row.querySelectorAll('.toggle-btn[data-choice]').forEach(b => b.classList.toggle('active', b === btn));
       clearMark(row);
       return;
     }
@@ -798,6 +822,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (window.TrianExtend) tutorials.extend = window.TrianExtend.create({ T, D });
   if (window.TrianSine) tutorials.sine = window.TrianSine.create({ T, D });
+  if (window.TrianCosine) tutorials.cosine = window.TrianCosine.create({ T, D });
+  if (window.TrianProofs) Object.assign(tutorials, window.TrianProofs.create({ T, D }));
 
   let activeTutorial = null;
   let currentSlideIndex = 0;
@@ -805,7 +831,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.tutorial-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       activeTutorial = tutorials[btn.dataset.tutorial];
-      currentSlideIndex = 0;
+      // 証明集のボタンは，解説の途中の1枚から開けるようにする（data-start は 0 から数える）
+      currentSlideIndex = Math.min(parseInt(btn.dataset.start || '0', 10) || 0, activeTutorial.slides.length - 1);
       show(tutorialScreen, '解説', '◀ 閉じる');
       updateTutorialSlide();
     });
@@ -845,11 +872,16 @@ document.addEventListener('DOMContentLoaded', () => {
     slope: { name: '⑭ 直線の傾き', label: '📈 直線の傾き' },
     rel2: { name: '⑮ 相互関係（0°〜180°）', label: '🔗 相互関係#02' },
     expr2: { name: '⑯ 式の値（180° − θ）', label: '🧮 式の値#02' },
-    sideL: { name: '⑰ 辺・外接円の半径', label: '⭕ 正弦定理：辺' },
-    angleL: { name: '⑱ 角を求める', label: '⭕ 正弦定理：角' },
-    sineMix: { name: '⑲ 正弦定理ミックス', label: '⭕ 正弦定理' },
+    sideL: { name: '㉒ 辺・外接円の半径', label: '⭕ 正弦定理：辺' },
+    angleL: { name: '㉓ 角を求める', label: '⭕ 正弦定理：角' },
+    sineMix: { name: '㉔ 正弦定理ミックス', label: '⭕ 正弦定理ミックス' },
     applyLen: { name: '④ 長さを求める', label: '📐 活用：長さ' },
     applyAng: { name: '⑤ 角度を求める', label: '🧭 活用：角度' },
+    cosSide: { name: '⑰ 余弦定理：辺', label: '📏 余弦定理：辺' },
+    cosAngle: { name: '⑱ 余弦定理：角', label: '📐 余弦定理：角' },
+    cosKind: { name: '⑲ 鋭角・直角・鈍角', label: '🔺 三角形の判定' },
+    solveSine: { name: '⑳ 正弦定理', label: '⭕ 正弦定理' },
+    solveMix: { name: '㉑ 三角形を解く', label: '🧩 正弦・余弦ミックス' },
     applyMix: { name: '⑥ 活用ミックス', label: '🎯 活用ミックス' }
   };
   const MODE = {
@@ -949,6 +981,61 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 余弦定理・正弦定理の問題（同じ問題が続かないように比べる鍵）
+  const solveKey = q => JSON.stringify([q.kind, q.sides2, q.X, q.Y, q.ang, q.aX, q.aY, q.x2, q.y2, q.R2, q.sub, q.derived]);
+  // 余弦定理の問題を表示する（⑰⑱⑲ とミックス）
+  function showCosProblem(prob) {
+    // 判定は core の judgeSide（currentProblem[key + '2']）を使う
+    ['a', 'b', 'c'].forEach(k => { prob[k + '2'] = prob.sides2[k]; });
+    problemPrompt.classList.remove('prompt-long');
+    showFigureBtn.classList.add('hidden');
+    const given = D(CR.givenTex(prob));
+    if (prob.kind === 'cosKind') {
+      figure.innerHTML = '';
+      figure.classList.add('hidden');
+      problemPrompt.innerHTML = `△ABC において ${given} のとき，△ABC は鋭角三角形，直角三角形，鈍角三角形のどれか．`;
+      answerList.innerHTML = choiceRowHTML(['acute', 'right', 'obtuse'].map(k => [k, CR.KIND_NAME[k]]));
+      return;
+    }
+    figure.innerHTML = unitFigureHTML(CR.sceneFor(prob));
+    figure.classList.add('uc-figure');
+    figure.classList.remove('hidden');
+    if (prob.kind === 'cosSide') {
+      problemPrompt.innerHTML = `△ABC において ${given} のとき，${T(prob.x)} を求めなさい．`;
+      answerList.innerHTML = sideRowHTML(prob.x, prob.x + ' =');
+    } else {
+      problemPrompt.innerHTML = `△ABC において ${given} のとき，${T('\\cos ' + prob.X)} と ${T(prob.X)} を求めなさい．`;
+      answerList.innerHTML = ratioRowHTML({ key: 'cos', tex: `\\cos ${prob.X} =`, neg: true }) +
+        numRowHTML({ kind: 'angle', mode: 'exact', label: T(prob.X + ' =') });
+    }
+  }
+  // 正弦定理の問題を表示する（⑳ とミックス）．2つの答えがある角の問題は，図を解説で出す
+  function showSineProblem(prob) {
+    problemPrompt.classList.remove('prompt-long');
+    showFigureBtn.classList.add('hidden');
+    const scene = SV.sceneFor(prob, 'q');
+    if (scene) {
+      figure.innerHTML = unitFigureHTML(scene);
+      figure.classList.add('uc-figure');
+      figure.classList.remove('hidden');
+    } else {
+      figure.innerHTML = '';
+      figure.classList.add('hidden');
+    }
+    problemPrompt.innerHTML = `${richText(SV.leadText(prob))}${D(SV.givenTex(prob))} のとき，${richText(SV.askText(prob))} を求めなさい．` +
+      (prob.kind === 'sineR' ? '<p class="note">（図は一例．ほかの角の大きさは決まっていない）</p>' : '');
+    if (prob.kind === 'sineSide') {
+      prob[prob.y + '2'] = prob.y2;
+      answerList.innerHTML = sideRowHTML(prob.y, prob.y + ' =');
+    } else if (prob.kind === 'sineR') {
+      const key = prob.sub === 'R' ? 'R' : prob.x;
+      prob[key + '2'] = prob.target2;
+      answerList.innerHTML = sideRowHTML(key, key + ' =');
+    } else {
+      answerList.innerHTML = eqRowHTML(prob.Y + ' =');
+    }
+  }
+
   function generateProblem() {
     figure.classList.remove('uc-figure');
     isLocked = false;
@@ -979,7 +1066,7 @@ document.addEventListener('DOMContentLoaded', () => {
       showFigureBtn.textContent = '📐 図を見る（かけないとき）';
       showFigureBtn.classList.remove('hidden');
       answerList.innerHTML = prob.rows.map(r => r.type === 'angle'
-        ? eqRowHTML(r.tex)
+        ? eqRowHTML(r.tex + ' =')
         : ratioRowHTML({ key: r.key, tex: r.tex + ' =' })).join('');
     } else if (currentCategory === 'relation') {
       // 三角比の相互関係：1つの値から残りの2つ．直角三角形はヒントとしてボタンで出す
@@ -1023,6 +1110,19 @@ document.addEventListener('DOMContentLoaded', () => {
       figure.classList.add('hidden');
       showFigureBtn.classList.add('hidden');
       answerList.innerHTML = compRowHTML(prob);
+    } else if (COS_KINDS.indexOf(currentCategory) >= 0) {
+      // 余弦定理：⑰⑱ は図を見せて解く．⑲ は図で判断できてしまうので，図は解説で
+      const gen = { cosSide: CR.generateSide, cosAngle: CR.generateAngle, cosKind: CR.generateKind }[currentCategory];
+      do { prob = gen(); }
+      while (currentProblem && currentProblem.kind === prob.kind && solveKey(currentProblem) === solveKey(prob));
+      currentProblem = prob;
+      showCosProblem(prob);
+    } else if (SOLVE_CATS.indexOf(currentCategory) >= 0) {
+      // ⑳ 正弦定理・㉑ 正弦・余弦ミックス
+      do { prob = SV.generate(currentCategory); }
+      while (currentProblem && currentProblem.kind === prob.kind && solveKey(currentProblem) === solveKey(prob));
+      currentProblem = prob;
+      if (SINE_KINDS.indexOf(prob.kind) >= 0) showSineProblem(prob); else showCosProblem(prob);
     } else if (WIDE_KINDS.indexOf(currentCategory) >= 0) {
       // 0° ≦ θ ≦ 180°（三角比の拡張・三角方程式・直線の傾き・相互関係#02）
       const gen = { wideVal: WD.generateVal, wideComp: WD.generateComp, eq: WD.generateEq, slope: WD.generateSlope, rel2: WD.generateRel2, expr2: WD.generateExpr2 }[currentCategory];
@@ -1109,7 +1209,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const rows = Array.from(answerList.querySelectorAll('.ans-row'));
     const kind = currentProblem.kind;
     const wide = WIDE_KINDS.indexOf(kind) >= 0;
-    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || kind === 'sineLaw' || wide ? null : C.targets(currentProblem);
+    const cosk = COS_KINDS.indexOf(kind) >= 0 || SINE_KINDS.indexOf(kind) >= 0;
+    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || kind === 'sineLaw' || wide || cosk ? null : C.targets(currentProblem);
     const results = rows.map((row, i) => {
       if (kind === 'sineLaw') {
         if (row.dataset.kind === 'eq') return SL.judgeAngle(currentProblem, Array.from(row.querySelectorAll('.val-deg')).filter(x => x.offsetParent !== null).map(x => x.value));
@@ -1121,7 +1222,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (row.dataset.kind === 'num') {
         const v = row.querySelector('.val-input').value;
         if (kind === 'slope') return WD.judgeSlopeAngle(currentProblem, v);
+        if (kind === 'cosAngle') return CR.judgeAngle(currentProblem, v);
         return kind === 'famous' ? FM.judgeAngle(currentProblem, v) : AP.judgeApply(currentProblem, v);
+      }
+      if (row.dataset.kind === 'choice') return CR.judgeKind(currentProblem, row.dataset.choice);
+      if (row.dataset.kind === 'eq' && kind === 'sineAngle') {
+        return SV.judgeAngles(currentProblem, Array.from(row.querySelectorAll('.val-deg')).filter(x => x.offsetParent !== null).map(x => x.value));
       }
       if (row.dataset.kind === 'eq') {
         return WD.judgeEq(currentProblem, Array.from(row.querySelectorAll('.val-deg')).filter(x => x.offsetParent !== null).map(x => x.value));
@@ -1139,7 +1245,7 @@ document.addEventListener('DOMContentLoaded', () => {
         a: readInt(row, 'a'), b: readInt(row, 'b'), c: readInt(row, 'c'), d: readInt(row, 'd'),
         numRoot: row.dataset.numRoot === '1', frac: row.dataset.frac === '1', denRoot: row.dataset.denRoot === '1'
       };
-      if (wide) {
+      if (wide || kind === 'cosAngle') {
         // 欄に「-」を直接打ったときは，− ボタンへ案内する（iPad の数字キーには - がある）
         if (Array.from(row.querySelectorAll('.val-input')).some(x => /^\s*[-−－ー]/.test(x.value))) {
           return { status: 'invalid', hint: '負の数は，欄の左の「−」ボタンを押してから数だけ入れます．' };
@@ -1254,6 +1360,25 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (prob.rows.some(r => r.type === 'len')) html += '<p class="note">長さは有理化して答えるのがふつうです（有理化しなくても正解にします）．</p>';
       figure.innerHTML = unitFigureHTML(SL.sceneFor(prob, true));
+      figure.classList.add('uc-figure');
+      figure.classList.remove('hidden');
+      showFigureBtn.classList.add('hidden');
+      explainBox.innerHTML = html;
+      explainBox.classList.remove('hidden');
+      showExplainBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
+      return;
+    }
+    if (COS_KINDS.indexOf(prob.kind) >= 0 || SINE_KINDS.indexOf(prob.kind) >= 0) {
+      // ⑳㉑ では，どちらの定理を使うかを最初の1行で示す
+      const solving = SOLVE_CATS.indexOf(currentCategory) >= 0;
+      const lines = solving ? SV.lines(prob) : { cosSide: CR.sideLines, cosAngle: CR.angleLines, cosKind: CR.kindLines }[prob.kind](prob);
+      lines.forEach(l => {
+        if (l.text) html += `<p class="note">${richText(l.text)}</p>`;
+        if (l.tex) html += `<div class="math-line">${D(l.tex)}</div>`;
+      });
+      if (prob.kind === 'cosAngle') html += '<p class="note">cos は有理化してもしなくても正解です．</p>';
+      figure.innerHTML = unitFigureHTML(SINE_KINDS.indexOf(prob.kind) >= 0 ? SV.sceneFor(prob, 'ex') : CR.sceneFor(prob));
       figure.classList.add('uc-figure');
       figure.classList.remove('hidden');
       showFigureBtn.classList.add('hidden');

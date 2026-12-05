@@ -39,13 +39,23 @@
    sin を与えるときは問題文で鋭角か鈍角かを指定し，cos・tan を与えるときは符号から判断させます．解説はプリントの流れ（cos θ < 0 であるから，など）です．
 16. **🧮 ⑯ 式の値（180° − θ）**
    sin 80° cos 170° − cos 80° sin 170°，sin 20° + sin 70° + cos 110° + cos 160°，1/tan²50° − 1/cos²40° などの型で，角度を変えて出します．
-17. **📏 ⑰ 辺・外接円の半径を求める**（正弦定理）
+17. **📏 ⑰ 余弦定理：2辺と間の角から辺**
+   b = 3，c = 5，A = 120° のとき a を求める．角は 30°・45°・60°・120°・135°・150°（45° 系は1辺に √2，30° 系は √3 を含め，答えの2乗が整数になるようにする）．求める辺は a，b，c を入れかえて出します．図を見ながら解きます．
+18. **📐 ⑱ 余弦定理：3辺から角**
+   3辺から cos の値（「−」ボタン）と角を答えます．90° も出ます．180° − θ を答えたときは cos の符号を案内します．
+19. **🔺 ⑲ 鋭角・直角・鈍角の判定**
+   3辺の長さ（√ を含むことも）から，鋭角三角形・直角三角形・鈍角三角形のどれかを選びます．3種類が同じ割合で出て，最大の辺はいつも c とは限りません．図は解説で出ます．
+20. **⭕ ⑳ 正弦定理**
+   2角と1辺から辺（与える角が向かいの角でないときは 180° からひいて出す），外接円の半径 R を求める／R から辺を求める，2辺と1つの角から角（答えが2つのこともあり「＋もう1つ」で答える．三角形にならない角を足すと案内）．角は有名角，答えは k√m．
+21. **🧩 ㉑ 三角形を解く（正弦・余弦ミックス）**
+   ⑳ の3種類と，余弦定理の ⑰（辺）・⑱（角）がまざって出ます．解説の最初の1行で，どちらの定理を使うか（向かい合う辺と角の組があるか）を示します．
+22. **📏 ㉒ 辺・外接円の半径を求める**（正弦定理）
    2つの角と1辺から辺（a = 10，A = 30°，B = 45° → b），先に残りの角を求めてから辺（ときどき外接円の半径 R も），a と A から R，R と A から a．答えは「分数」「√」ボタンで入力し，有理化してもしなくても正解（有理化をすすめる案内を出す）．
-18. **📐 ⑱ 角を求める**（正弦定理）
+23. **📐 ㉓ 角を求める**（正弦定理）
    2辺と1角（a = 2，b = 2√2，A = 30° → B = 45°，135°），辺と R（b = 2√3，R = 2 → B = 60°，120°，c = R → C）．角の欄は1つで，2つあると思ったら「＋もう1つ」．1つしか答えていないときは「ほかにもある」，三角形にならない角（A + B ≧ 180°）を入れたときはその理由を案内します．解説の図では三角形が2通りあることを並べて見せます．
-19. **⭕ ⑲ 正弦定理ミックス**
-   ⑰と⑱がランダムに出題されます．
-   ⑰〜⑲は，図を自分でかく練習のため最初は文章だけを出します．かけないときは「📐 図を見る（かけないとき）」で，与えられた辺と角を書き込んだ図を出せます（答えは書きません．角を求める問題で三角形が2通りあるときも，1つだけ出します）．解説では答えを書き込んだ図を出します．
+24. **⭕ ㉔ 正弦定理ミックス**
+   ㉒と㉓がランダムに出題されます．
+   ㉒〜㉔は，図を自分でかく練習のため最初は文章だけを出します．かけないときは「📐 図を見る（かけないとき）」で，与えられた辺と角を書き込んだ図を出せます（答えは書きません．角を求める問題で三角形が2通りあるときも，1つだけ出します）．解説では答えを書き込んだ図を出します．
 4. **📐 ④ 長さを求める（三角比の活用）**
    木の高さ（目の高さを足す）・影・見下ろした距離・坂・凧・はしご・エスカレーターなど．教科書の三角比の表を使って計算します．
 5. **🧭 ⑤ 角度を求める（三角比の活用）**
@@ -77,6 +87,17 @@
 * **三角比の拡張（0°〜180°）**：直角三角形の定義が 90° で使えなくなる様子 → 同じ三角形を座標平面に置く → 90° を超えても座標なら読める（r = 2，P(−1, √3)）→ 角ごとにバラバラだった半径（30° は r = 2，45° は r = √2）を r = 1 にそろえる（単位円）→ 単位円で P をドラッグして試す（有名角のボタン，直線 x = 1 の tan，180° − θ の点）→ まとめ → コラム「なぜ正弦とよぶの？」（弦の半分が sin θ．プトレマイオスの弦の表 → インドの jya → sinus → オイラーが半径を 1 に）．教科書（数研 NEXT数学Ⅰ p.153〜157）の流れに「なぜ座標か・なぜ単位円か」を足しています．授業での提示と，生徒の見直し・自習の両方に使えます．横長の画面（幅 900px 以上）では説明が左，図が右に並び，スクロールせずに1枚ずつ映せます．
 * **三角方程式・直線の傾き・相互関係（0°〜180°）**：単位円で解く三角方程式（sin は2つ，cos・tan は1つ），傾き = tan θ，鈍角のときの sin・cos・tan の符号と，sin だけでは鋭角か鈍角かが決まらないこと，「−」ボタンの使い方．
 * **正弦定理（なぜ成り立つのか）**：測量の問題（川の向こうの木．AB = 100 m，∠A = 75°，∠B = 60°）→ 垂線を下ろして直角三角形をつくる（どの頂点から？）→ 高さを2通りに表して b/sin B = c/sin C → 3つの比が等しい → 鈍角でも成り立つ（sin(180° − θ) = sin θ）→ 比の値 k は a と ∠A だけで決まる．a と ∠A を変えずに動ける A の通り道が円 → 円周角の定理の復習（中心角が 180° より大きいときもふくむ）→ k = 2R（外接円）→ A を円の上で A′ まで動かす証明（中心角 ∠BOC = 2A のスライダーで鋭角・直角・鈍角）→ 別の見方：中心 O から弦の半分 = R sin A（中心角が 180° を超えるときもふくむ）→ まとめ（測量の答え，「正弦」の名前）．教科書は外接円から入るが，「なぜ円か」がわかるように高さから入る．横長の画面では説明が左，図が右．「1行ずつ表示」を切り替えられ，オンのときは「次へ」でも1行ずつ出る（端末が覚える）．
+* **余弦定理（なぜ成り立つのか）**：測量の問題（池をはさんだ2点．AB = 80 m，AC = 50 m，∠A = 60°）→ 2辺とその間の角では向かい合う辺と角の組がなく，正弦定理が使えない → 垂線を下ろす（どの頂点から？ B からでも C からでも BC = 70）→ 文字で：CH = b sin A，HB = c − b cos A を三平方の定理でつなぎ，sin²A + cos²A = 1 で整理 → 鈍角でも成り立つ（H が辺の外に出る．cos(180° − θ) = −cos θ）→ 別の見方：A を原点にすると C(b cos A, b sin A) で場合分けがいらない → 三平方の定理の拡張（∠A のスライダーで a² と b² + c² を帯で比べる）→ 3つの形と cos A = (b² + c² − a²)/2bc → 鋭角・直角・鈍角の判定（最大の辺だけ調べる．最大の辺を直径とする円）→ 正弦定理か余弦定理か（わかっているものから選ぶ）→ まとめ（測量の答え，「余弦」の名前）．レイアウトと「1行ずつ表示」は正弦定理と同じ（設定も共有）．
+* **いろいろな証明**（「やり方を学ぶ」の下の欄）：同じ定理を別の道で証明し，使う道具と範囲をくらべる．どれも図を動かして確かめられ，「1行ずつ表示」に対応．
+  * 三平方の定理 ①：並べかえる（1辺 a + b の正方形の中で4つの直角三角形を平行移動し，残りの面積 c² と a² + b² をくらべる）．2枚目はバースカラの図（c² = 4 × ½ab + (b − a)²）．
+  * 三平方の定理 ②：相似（直角の頂点から垂線．a² = c·BH，b² = c·AH．C は半円の上をドラッグ）．
+  * 三平方の定理 ③：ユークリッド（等積変形 → B のまわりに 90° 回す → 等積変形 で，正方形 a² = 長方形 BHH′K）．
+  * 余弦定理：ユークリッドの図を広げる（となりの2つの長方形がどちらも ca cos B などになる．∠A のスライダーで 90° にするとユークリッドの図）．2枚目は第一余弦定理 a = b cos C + c cos B から（鈍角もふくむ）．
+  * 正弦定理 ①〜③：高さを2通りに／外接円の直径／中心から弦の半分（「正弦定理（なぜ成り立つのか）」の該当する1枚から開く）．
+  * 正弦定理 ④：面積から（S を3通りに表して ½abc でわる．2R はわからない）．
+  * 正弦定理 ⑤：座標で（C の y 座標を b sin A と a sin(180° − B) の2通りに．鈍角でも場合分けなし）．
+  * 正弦定理 ⑥：余弦定理から計算で（sin²A/a² = N/4a²b²c²，N は対称式．a = 7，b = 5，c = 8 の数値例．N = 16S² とヘロンの公式）．
+  * 証明を比べる：使うもの・場合分けの表と，循環論法の注意（sin²θ + cos²θ = 1 を使う余弦定理から三平方は出せない）．
 * **三角比の活用**：仰角・俯角，どの三角比を使うか（正弦・余弦・正接），三角比の表の引き方と答え方．
 
 ### 🎮 4つのゲームモード
@@ -103,6 +124,10 @@ node tests/extend.test.js
 node tests/wide.test.js
 node tests/sine.test.js
 node tests/sinelaw.test.js
+node tests/cosine.test.js
+node tests/cosrule.test.js
+node tests/proofs.test.js
+node tests/solve.test.js
 ```
 プリントの解答例（三角比・三角比の活用），書き方のルール，約3億通りの入力パターンの総当たり（正解になるのは値が等しく最も簡単な形だけか），三角形とラベルの配置を検査します．
 
@@ -113,7 +138,7 @@ node tests/sinelaw.test.js
 A gamified web training app for the introduction of trigonometric ratios (sine, cosine, tangent) in Japanese high school Math I. The name comes from how students read "triangle" in katakana.
 
 ## ✨ Features
-* **19 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ. Law of sines: (17) find a side or the circumradius R, (18) find an angle — one or two answers (the ambiguous case), (19) mixed. The figure is hidden at first so that students practice drawing it; a button shows it.
+* **24 categories:** (1) all three sides given, (2) two sides given — find the third with the Pythagorean theorem first, (3) mixed; and applications with a trig table: (4) find a length (heights, slopes, angles of elevation and depression), (5) find an angle from a gradient or two sides, (6) mixed; and (7) trigonometric identities — given one of sin, cos, tan of an acute angle, find the other two; (8) sin, cos, tan of 30°, 45°, 60° and the reverse (find the acute angle); (9) rewrite with an angle of 45° or less using complementary angles (sin 64° = cos 26°, tan 83° = 1/tan 7°); (10) evaluate expressions using complementary angles; and for 0° ≤ θ ≤ 180°: (11) values at 0°–180°, (12) rewrite obtuse angles with an angle of 45° or less, (13) trigonometric equations, (14) slope of a line and its angle with the x-axis, (15) given one ratio, find the other two (with signs), (16) expressions using 180° − θ. Law of cosines: (17) find a side from two sides and the included angle, (18) find an angle from three sides, (19) acute, right or obtuse triangle; (20) law of sines, (21) solving triangles — choose the law of sines or cosines. Law of sines (drawing practice): (22) find a side or the circumradius R, (23) find an angle — one or two answers (the ambiguous case), (24) mixed. The figure is hidden at first so that students practice drawing it; a button shows it.
 * Application answers computed with the 4-digit table are accepted within ±1 in the last digit.
 * The angle θ and the right-angle mark are always shown, and the triangle is rotated or reflected at random every time.
 * Answers must be in simplest form (reduced fractions, simplified radicals). **Rationalizing the denominator is optional** — both 2/√5 and 2√5/5 are accepted.
