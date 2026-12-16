@@ -13,6 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const SV = window.TrianSolve;
   const SOLVE_CATS = ['solveSine', 'solveMix'];
   const SINE_KINDS = ['sineSide', 'sineR', 'sineAngle'];
+  // 三角形の面積（area.js）：問題はどれも kind = 'area'．答える欄は問題ごとに prob.rows
+  const AR = window.TrianArea;
+  const AREA_CATS = ['areaSAS', 'areaSSS', 'areaIn', 'areaPoly'];
   const isApply = cat => cat.indexOf('apply') === 0;
 
   // --- State ---
@@ -820,6 +823,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (window.TrianExtend) tutorials.extend = window.TrianExtend.create({ T, D });
   if (window.TrianSine) tutorials.sine = window.TrianSine.create({ T, D });
   if (window.TrianCosine) tutorials.cosine = window.TrianCosine.create({ T, D });
+  if (window.TrianAreaSlides) tutorials.area = window.TrianAreaSlides.create({ T, D });
   if (window.TrianProofs) Object.assign(tutorials, window.TrianProofs.create({ T, D }));
 
   let activeTutorial = null;
@@ -876,6 +880,10 @@ document.addEventListener('DOMContentLoaded', () => {
     cosKind: { name: '⑲ 鋭角・直角・鈍角', label: '🔺 三角形の判定' },
     solveSine: { name: '⑳ 正弦定理', label: '⭕ 正弦定理' },
     solveMix: { name: '㉑ 三角形を解く', label: '🧩 正弦・余弦ミックス' },
+    areaSAS: { name: '㉒ 2辺と間の角から面積', label: '🔺 面積' },
+    areaSSS: { name: '㉓ 3辺から面積', label: '📐 3辺から面積' },
+    areaIn: { name: '㉔ 内接円・外接円の半径', label: '⭕ 内接円・外接円' },
+    areaPoly: { name: '㉕ 多角形の面積', label: '⬡ 多角形の面積' },
     applyMix: { name: '⑥ 活用ミックス', label: '🎯 活用ミックス' }
   };
   const MODE = {
@@ -1030,6 +1038,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // 三角形の面積の問題を表示する（㉒〜㉕）
+  function showAreaProblem(prob) {
+    problemPrompt.classList.remove('prompt-long');
+    showFigureBtn.classList.add('hidden');
+    const scene = AR.sceneFor(prob, 'q');
+    if (scene) {
+      figure.innerHTML = unitFigureHTML(scene);
+      figure.classList.add('uc-figure');
+      figure.classList.remove('hidden');
+    } else {
+      figure.innerHTML = '';
+      figure.classList.add('hidden');
+    }
+    problemPrompt.innerHTML = richText(prob.prompt);
+    answerList.innerHTML = prob.rows.map(r => (r.type === 'side' ? sideRowHTML(r.key, r.tex) : ratioRowHTML({ key: r.key, tex: r.tex, neg: r.neg }))).join('');
+  }
+
   function generateProblem() {
     figure.classList.remove('uc-figure');
     isLocked = false;
@@ -1103,6 +1128,12 @@ document.addEventListener('DOMContentLoaded', () => {
       while (currentProblem && currentProblem.kind === prob.kind && solveKey(currentProblem) === solveKey(prob));
       currentProblem = prob;
       if (SINE_KINDS.indexOf(prob.kind) >= 0) showSineProblem(prob); else showCosProblem(prob);
+    } else if (AREA_CATS.indexOf(currentCategory) >= 0) {
+      // ㉒〜㉕ 三角形の面積
+      do { prob = AR.generate(currentCategory); }
+      while (currentProblem && currentProblem.kind === 'area' && currentProblem.key === prob.key);
+      currentProblem = prob;
+      showAreaProblem(prob);
     } else if (WIDE_KINDS.indexOf(currentCategory) >= 0) {
       // 0° ≦ θ ≦ 180°（三角比の拡張・三角方程式・直線の傾き・相互関係#02）
       const gen = { wideVal: WD.generateVal, wideComp: WD.generateComp, eq: WD.generateEq, slope: WD.generateSlope, rel2: WD.generateRel2, expr2: WD.generateExpr2 }[currentCategory];
@@ -1190,8 +1221,18 @@ document.addEventListener('DOMContentLoaded', () => {
     const kind = currentProblem.kind;
     const wide = WIDE_KINDS.indexOf(kind) >= 0;
     const cosk = COS_KINDS.indexOf(kind) >= 0 || SINE_KINDS.indexOf(kind) >= 0;
-    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || wide || cosk ? null : C.targets(currentProblem);
+    const tg = kind === 'apply' || kind === 'comp' || kind === 'expr' || kind === 'area' || wide || cosk ? null : C.targets(currentProblem);
     const results = rows.map(row => {
+      if (kind === 'area') {
+        if (row.dataset.kind === 'side') return AR.judgeRow(currentProblem, row.dataset.key, { k: readInt(row, 'k'), m: readInt(row, 'm'), root: row.dataset.root === '1' });
+        if (Array.from(row.querySelectorAll('.val-input')).some(x => /^\s*[-−－ー]/.test(x.value))) {
+          return { status: 'invalid', hint: row.querySelector('.toggle-neg') ? '負の数は，欄の左の「−」ボタンを押してから数だけ入れます．' : '1 以上の整数を入れてください．' };
+        }
+        return AR.judgeRow(currentProblem, row.dataset.key, {
+          a: readInt(row, 'a'), b: readInt(row, 'b'), c: readInt(row, 'c'), d: readInt(row, 'd'),
+          numRoot: row.dataset.numRoot === '1', frac: row.dataset.frac === '1', denRoot: row.dataset.denRoot === '1', neg: row.dataset.neg === '1'
+        });
+      }
       if (row.dataset.kind === 'num') {
         const v = row.querySelector('.val-input').value;
         if (kind === 'slope') return WD.judgeSlopeAngle(currentProblem, v);
@@ -1338,6 +1379,25 @@ document.addEventListener('DOMContentLoaded', () => {
       figure.innerHTML = unitFigureHTML(SINE_KINDS.indexOf(prob.kind) >= 0 ? SV.sceneFor(prob, 'ex') : CR.sceneFor(prob));
       figure.classList.add('uc-figure');
       figure.classList.remove('hidden');
+      showFigureBtn.classList.add('hidden');
+      explainBox.innerHTML = html;
+      explainBox.classList.remove('hidden');
+      showExplainBtn.classList.add('hidden');
+      nextBtn.classList.remove('hidden');
+      return;
+    }
+    if (prob.kind === 'area') {
+      AR.lines(prob).forEach(l => {
+        if (l.text) html += `<p class="note">${richText(l.text)}</p>`;
+        if (l.tex) html += `<div class="math-line">${D(l.tex)}</div>`;
+      });
+      html += '<p class="note">有理化してもしなくても正解です．</p>';
+      const scene = AR.sceneFor(prob, 'ex');
+      if (scene) {
+        figure.innerHTML = unitFigureHTML(scene);
+        figure.classList.add('uc-figure');
+        figure.classList.remove('hidden');
+      }
       showFigureBtn.classList.add('hidden');
       explainBox.innerHTML = html;
       explainBox.classList.remove('hidden');

@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- canvas-confetti for effects -->
   <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=31">
+  <link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 
@@ -116,6 +116,13 @@
             <div class="btn-text">
               <h3>余弦定理（なぜ成り立つのか）</h3>
               <p>正弦定理では解けない問題から，垂線と三平方の定理で導く．鈍角・座標・使い分けも</p>
+            </div>
+          </button>
+          <button class="menu-btn tutorial-btn" data-tutorial="area">
+            <span class="icon">🔺</span>
+            <div class="btn-text">
+              <h3>三角形の面積（なぜ ½bc sin A なのか）</h3>
+              <p>高さを sin で表す．3辺から，多角形，円に内接する四角形，内接円の半径</p>
             </div>
           </button>
           <button class="menu-btn tutorial-btn" data-tutorial="apply">
@@ -448,6 +455,43 @@
 
         <section class="cat-section">
           <div class="cat-head">
+            <h3>三角形の面積</h3>
+            <p class="cat-note">答えは分数・√ の欄で（有理化してもしなくても正解）．長さは √ の欄で答えます</p>
+          </div>
+          <div class="menu-buttons">
+            <button class="menu-btn category-btn" data-category="areaSAS">
+              <span class="icon">🔺</span>
+              <div class="btn-text">
+                <h3>㉒ 2辺と間の角から面積</h3>
+                <p>S = ½bc sin A．2つの角から間の角を出す問題，正三角形も</p>
+              </div>
+            </button>
+            <button class="menu-btn category-btn" data-category="areaSSS">
+              <span class="icon">📐</span>
+              <div class="btn-text">
+                <h3>㉓ 3辺から面積</h3>
+                <p>余弦定理で cos → sin² + cos² = 1 で sin → 面積</p>
+              </div>
+            </button>
+            <button class="menu-btn category-btn" data-category="areaIn">
+              <span class="icon">⭕</span>
+              <div class="btn-text">
+                <h3>㉔ 内接円・外接円の半径</h3>
+                <p>S = ½r(a + b + c) で内接円の半径 r．正弦定理で外接円の半径 R</p>
+              </div>
+            </button>
+            <button class="menu-btn category-btn" data-category="areaPoly">
+              <span class="icon">⬡</span>
+              <div class="btn-text">
+                <h3>㉕ 多角形の面積</h3>
+                <p>正多角形，四角形を2つの三角形に分ける，円に内接する四角形</p>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <section class="cat-section">
+          <div class="cat-head">
             <h3>三角比の活用</h3>
             <p class="cat-note">教科書の三角比の表を使って計算します</p>
           </div>
@@ -509,17 +553,19 @@
 
   <div class="feedback" id="feedback-toast"></div>
 
-  <script defer src="core.js?v=31"></script>
-  <script defer src="relation.js?v=31"></script>
-  <script defer src="famous.js?v=31"></script>
-  <script defer src="wide.js?v=31"></script>
-  <script defer src="cosrule.js?v=31"></script>
-  <script defer src="solve.js?v=31"></script>
-  <script defer src="apply.js?v=31"></script>
-  <script defer src="extend.js?v=31"></script>
-  <script defer src="sine.js?v=31"></script>
-  <script defer src="cosine.js?v=31"></script>
-  <script defer src="proofs.js?v=31"></script>
-  <script defer src="script.js?v=31"></script>
+  <script defer src="core.js?v=32"></script>
+  <script defer src="relation.js?v=32"></script>
+  <script defer src="famous.js?v=32"></script>
+  <script defer src="wide.js?v=32"></script>
+  <script defer src="cosrule.js?v=32"></script>
+  <script defer src="solve.js?v=32"></script>
+  <script defer src="area.js?v=32"></script>
+  <script defer src="apply.js?v=32"></script>
+  <script defer src="extend.js?v=32"></script>
+  <script defer src="sine.js?v=32"></script>
+  <script defer src="cosine.js?v=32"></script>
+  <script defer src="areaslides.js?v=32"></script>
+  <script defer src="proofs.js?v=32"></script>
+  <script defer src="script.js?v=32"></script>
 </body>
 </html>
